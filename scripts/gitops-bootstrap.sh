@@ -7,7 +7,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 source "${SCRIPT_DIR}/lib.sh"
 
 GITOPS_DIR="${ROOT_DIR}/gitops"
-GITOPS_REPO="${GITOPS_REPO:-https://github.com/rh-mobb/validated-pattern-osd-gcp.git}"
+GITOPS_REPO="${GITOPS_REPO:-https://github.com/rhcs-validated-patterns/osd-gcp.git}"
 GITOPS_REVISION="${GITOPS_REVISION:-main}"
 GITOPS_SOURCE_ROOT="${GITOPS_SOURCE_ROOT:-gitops/overlays}"
 GITOPS_WAIT_SECONDS="${GITOPS_WAIT_SECONDS:-900}"
@@ -303,7 +303,7 @@ Usage: $(basename "$0") [bootstrap|ensure-pull-secret]
 Environment:
   CLUSTER              Profile directory under clusters/
   GITOPS_OVERLAY       Overlay name (default: profile name or public)
-  GITOPS_REPO          Git URL (default: rh-mobb/validated-pattern-osd-gcp)
+  GITOPS_REPO          Git URL (default: rhcs-validated-patterns/osd-gcp)
   GITOPS_REVISION      Branch/tag/commit (default: main)
   GITOPS_DRY_RUN=1     Print Kustomize, platform metadata and optional Application YAML
   GITOPS_LOCAL_ONLY=1  Skip root Argo Application until Git source is published

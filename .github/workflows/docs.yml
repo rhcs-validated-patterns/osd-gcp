@@ -1,3 +1,5 @@
+# One-time: repo Settings → Pages → Build and deployment → GitHub Actions, then re-run this workflow.
+# Deploy fails with HTTP 404 from deploy-pages until Pages is enabled on the repository.
 name: Deploy Documentation
 
 on:

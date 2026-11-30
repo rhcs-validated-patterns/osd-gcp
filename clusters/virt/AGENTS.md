@@ -1,6 +1,6 @@
 # Agent playbook — `clusters/virt`
 
-**Lab profile** (same installer as `public`): default workers plus an optional **regular-compute** pool for nested-GCE and BGP/CUDN experiments — **not** product OpenShift Virt on bare metal. Human runbook: [Virt / lab cluster](../../docs/guides/virt-cluster.md).
+**Lab profile** (same installer as `public`): default workers plus an optional **regular-compute** pool for nested-GCE and BGP/CUDN experiments — **not** product OpenShift Virt on bare metal. Human E2E (two-repo clone layout): [Virt stack E2E](../../docs/guides/virt-stack-e2e.md). Profile-only: [Virt example cluster](../../docs/guides/virt-cluster.md).
 
 ## Recipe facts
 
@@ -48,7 +48,11 @@ DESTROY_CONFIRM=yes make cluster.virt.destroy
 
 Repeat deploy with the same `cluster_name` may need `make cluster.virt.wif-undelete-roles` if WIF custom roles are tombstoned.
 
+## Phase 2 (sibling)
+
+After `make cluster.virt.platform`, operators continue in **[validated-pattern-openshift-virt](https://github.com/rh-mobb/validated-pattern-openshift-virt)** with checkout layout and commands in [Virt stack E2E](../../docs/guides/virt-stack-e2e.md#phase-2-virt-stack). Set `OSD_GCP_ROOT` to this repo; virt profile **`osd-gcp-virt`**.
+
 ## Notes
 
-- For **hub/spoke NCC BGP + CUDN + optional `make virt.deploy`**, use the sibling repo — not this BYO-VPC root alone.
+- For **hub/spoke NCC BGP + CUDN**, use the sibling repo — not this BYO-VPC root alone.
 - Bare metal (`c3-standard-192-metal`) remains documented in git history for product Virt when metal supply and MHC are resolved.

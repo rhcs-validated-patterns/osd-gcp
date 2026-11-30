@@ -83,6 +83,6 @@ make cluster.public.apply
 
 Full recovery, tombstone workarounds, and manual `gcloud` steps: [WIF GCP IAM after destroy](wif-iam-after-destroy.md). Summary: [Architecture](../architecture.md#known-limitations-wif-gcp-iam-after-destroy).
 
-## Future virt
+## Virt and OpenShift Virtualization
 
-OpenShift Virtualization on GCP is **not** implemented in this repository. Do not point the Azure [validated-pattern-openshift-virt](https://github.com/rh-mobb/validated-pattern-openshift-virt) sibling at this installer until a GCP slice exists.
+The **`virt`** profile prepares a nested-lab worker pool for GCP virt/BGP lab work. CNV, Hyperdisk, and BGP are **not** in this repo — use the two-checkout flow in **[Virt stack E2E](virt-stack-e2e.md)** with [validated-pattern-openshift-virt](https://github.com/rh-mobb/validated-pattern-openshift-virt) (`clusters/osd-gcp-virt`).

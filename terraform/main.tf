@@ -1,9 +1,6 @@
-locals {
-  osd_module_ref = "v0.1.5"
-}
-
 module "osd_vpc" {
-  source = "git::https://github.com/rh-mobb/terraform-provider-osd-google.git//modules/osd-vpc?ref=${local.osd_module_ref}"
+  # Module ref must be literal in source (terraform validate); keep in sync with AGENTS.md / wif/main.tf.
+  source = "git::https://github.com/rh-mobb/terraform-provider-osd-google.git//modules/osd-vpc?ref=v0.1.5"
 
   project_id             = var.gcp_project_id
   region                 = var.gcp_region
@@ -13,7 +10,7 @@ module "osd_vpc" {
 }
 
 module "cluster" {
-  source = "git::https://github.com/rh-mobb/terraform-provider-osd-google.git//modules/osd-cluster?ref=${local.osd_module_ref}"
+  source = "git::https://github.com/rh-mobb/terraform-provider-osd-google.git//modules/osd-cluster?ref=v0.1.5"
 
   name           = var.cluster_name
   cloud_region   = var.gcp_region

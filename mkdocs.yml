@@ -1,10 +1,10 @@
 site_name: OSD on GCP Reference Deployment
 site_description: Terraform reference for OpenShift Dedicated on Google Cloud with WIF and BYO VPC
-site_url: https://rh-mobb.github.io/validated-pattern-osd-gcp/
-repo_url: https://github.com/rh-mobb/validated-pattern-osd-gcp
-repo_name: rh-mobb/validated-pattern-osd-gcp
+site_url: https://rhcs-validated-patterns.github.io/osd-gcp/
+repo_url: https://github.com/rhcs-validated-patterns/osd-gcp
+repo_name: rhcs-validated-patterns/osd-gcp
 edit_uri: edit/main/docs/
-copyright: Community reference deployment documentation (rh-mobb/validated-pattern-osd-gcp).
+copyright: Community reference deployment documentation (rhcs-validated-patterns/osd-gcp).
 
 theme:
   name: material
@@ -73,6 +73,7 @@ nav:
       - Full-Stack Deployment: prerequisites/full-stack.md
   - Guides:
       - OSD GCP deploy: guides/osd-gcp-deploy.md
+      - Virt stack E2E: guides/virt-stack-e2e.md
       - Virt example cluster: guides/virt-cluster.md
       - WIF IAM after destroy: guides/wif-iam-after-destroy.md
       - GitOps bootstrap: guides/gitops.md

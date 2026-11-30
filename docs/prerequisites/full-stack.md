@@ -19,3 +19,5 @@ Apply is long-running (often 45–90+ minutes). Prefer tmux and log under `clust
 Stray `TF_VAR_*` from other stacks do not override keys in `clusters/<profile>/terraform.tfvars` during `make cluster.*.apply` (Terraform `-var-file` precedence). Unset them only to keep the shell clean.
 
 See [OSD GCP deploy](../guides/osd-gcp-deploy.md) for commands.
+
+For **virt + OpenShift Virtualization** (two Git checkouts, Hyperdisk/CNV/BGP), see [Virt stack E2E](../guides/virt-stack-e2e.md).
