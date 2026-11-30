@@ -83,18 +83,27 @@ There is no Azure-style `machine_api_client_id` or reserved ANF/Route Server CID
 
 Before writing `platform.json`, [`scripts/platform.sh`](../scripts/platform.sh) verifies labeled `machine_pools` have matching Ready nodes when you use the cluster API (same gate as ARO Classic for labeled pools).
 
-## Future virt
+## Virt stack (sibling)
 
-The **`virt`** cluster profile ([guide](guides/virt-cluster.md)) provisions a **`np-virt-metal`** pool: 2 × `c3-standard-192-metal` in one AZ on top of the default `n2-standard-4` workers. `platform.json` records pool labels and `availability_zones` for a downstream virt installer.
+The **`virt`** cluster profile ([guide](guides/virt-cluster.md)) adds **`np-nested-lab`**: 2 × `n2-standard-8` with label `workload=nested-lab` on top of default `n2-standard-4` workers. `platform.json` records pool metadata for the second phase.
 
-A GCP virt sibling may consume that contract once operator/storage automation exists. The existing [validated-pattern-openshift-virt](https://github.com/rh-mobb/validated-pattern-openshift-virt) repository targets Azure (ANF, Route Server). Treat it as prior art only for GitOps structure, not as a drop-in second phase for OSD GCP today.
+**OpenShift Virtualization on GCP** is implemented in a **second checkout**, not in this repo:
+
+| Repo | Role |
+|------|------|
+| **This repo** | OSD BYO VPC, WIF, GitOps baseline, `platform.json` |
+| **[validated-pattern-openshift-virt](https://github.com/rh-mobb/validated-pattern-openshift-virt)** (`clusters/osd-gcp-virt`) | Hyperdisk pool, CNV, BGP/NCC/Cloud Router, `virt-stack` GitOps |
+
+Clone the two repos as **siblings** under one parent directory so the virt repo’s default `platform_json` path resolves. Full sequence: [Virt stack E2E](guides/virt-stack-e2e.md).
+
+That sibling also ships an **Azure** path (ANF, Route Server); the GCP slice is `modules/gcp` + `osd-gcp-virt` profile.
 
 ## Reference map (local)
 
-Gitignored checkouts under `references/`:
+Gitignored checkouts under `references/` (optional; not required for E2E if you use sibling clones):
 
 - `validated-pattern-aro-classic` — Make, docs, tests, per-cluster state
 - `terraform-provider-osd-google` — provider and modules authority
-- `validated-pattern-openshift-virt` — future virt integration (Azure today)
+- `validated-pattern-openshift-virt` — virt stack when not cloned beside this repo (edit `platform_json` if so)
 
 Never use `references/` as a Terraform module source in live configs.

@@ -15,9 +15,10 @@ Operators follow MkDocs (`docs/`). Agents follow this file plus [`clusters/<name
 | Topic | Human | Agent |
 |-------|--------|--------|
 | Deploy commands | [OSD GCP deploy](docs/guides/osd-gcp-deploy.md), `README.md` | Step **done-when** in `clusters/public/AGENTS.md` |
+| Virt E2E (two repos) | [Virt stack E2E](docs/guides/virt-stack-e2e.md) | `clusters/virt/AGENTS.md` + virt repo `clusters/osd-gcp-virt/AGENTS.md` |
 | Live GCP / OCM | Short warnings in guides | This file, [Live GCP](#live-gcp-deployments) |
 | WIF / VPC / pools | [Architecture](docs/architecture.md) | Provider module READMEs via pinned Git tag |
-| Virt | One paragraph in architecture | **Out of scope** until a GCP sibling exists |
+| Virt | [Virt stack E2E](docs/guides/virt-stack-e2e.md), [architecture](docs/architecture.md#virt-stack-sibling) | `clusters/virt/AGENTS.md`; phase 2 in **validated-pattern-openshift-virt** |
 
 If agent and human instructions disagree: **the operator guide wins for command names**; **this file / `clusters/*/AGENTS.md` wins for stop-and-ask**.
 

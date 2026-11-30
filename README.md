@@ -17,9 +17,9 @@ make cluster.public.bootstrap
 make cluster.public.platform
 ```
 
-Operator guide: [OSD GCP deploy](docs/guides/osd-gcp-deploy.md). **Virt prep profile:** [Virt example cluster](docs/guides/virt-cluster.md) (`make cluster.virt.*`). Agents: [`AGENTS.md`](AGENTS.md), [`clusters/public/AGENTS.md`](clusters/public/AGENTS.md), [`clusters/virt/AGENTS.md`](clusters/virt/AGENTS.md).
+Operator guide: [OSD GCP deploy](docs/guides/osd-gcp-deploy.md). **Virt + CNV E2E (two checkouts):** [Virt stack E2E](docs/guides/virt-stack-e2e.md). Profile notes: [Virt example cluster](docs/guides/virt-cluster.md) (`make cluster.virt.*`). Agents: [`AGENTS.md`](AGENTS.md), [`clusters/public/AGENTS.md`](clusters/public/AGENTS.md), [`clusters/virt/AGENTS.md`](clusters/virt/AGENTS.md).
 
-OpenShift Virtualization/GCP storage lives in sibling **[validated-pattern-openshift-virt](https://github.com/rh-mobb/validated-pattern-openshift-virt)**; the `virt` profile here adds a **nested-lab** machine pool for lab work.
+OpenShift Virtualization/GCP storage lives in sibling **[validated-pattern-openshift-virt](https://github.com/rh-mobb/validated-pattern-openshift-virt)** — clone it **next to** this repo (see E2E guide).
 
 ## Development
 
@@ -28,4 +28,6 @@ make fmt lint test
 make docs-build
 ```
 
-Prior art: [validated-pattern-aro-classic](https://github.com/rh-mobb/validated-pattern-aro-classic) (Make + docs shape), [terraform-provider-osd-google](https://github.com/rh-mobb/terraform-provider-osd-google) (WIF, VPC, cluster, machine pools).
+Published docs: [rhcs-validated-patterns.github.io/osd-gcp/](https://rhcs-validated-patterns.github.io/osd-gcp/) (built on push to `main` by [`.github/workflows/docs.yml`](.github/workflows/docs.yml)). **Org admins:** enable **Settings → Pages → Build and deployment: GitHub Actions** once per repo, then re-run the workflow if the first deploy failed with `deploy-pages` HTTP 404.
+
+## Prior art [validated-pattern-aro-classic](https://github.com/rh-mobb/validated-pattern-aro-classic) (Make + docs shape), [terraform-provider-osd-google](https://github.com/rh-mobb/terraform-provider-osd-google) (WIF, VPC, cluster, machine pools).

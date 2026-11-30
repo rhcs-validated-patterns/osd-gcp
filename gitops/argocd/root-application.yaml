@@ -10,7 +10,7 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: https://github.com/rh-mobb/validated-pattern-osd-gcp.git
+    repoURL: https://github.com/rhcs-validated-patterns/osd-gcp.git
     targetRevision: main
     path: gitops/overlays/public
   destination:

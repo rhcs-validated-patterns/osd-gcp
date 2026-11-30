@@ -49,7 +49,7 @@ if [ "$1" = "output" ] && [ "$2" = "-raw" ]; then
   case "${3:-}" in
     api_url) echo "https://api.example:6443" ;;
     admin_username) echo "admin" ;;
-    admin_password) echo "secret" ;;
+    admin_password) echo "placeholder" ;;
     cluster_name) echo "public" ;;
     gcp_project_id) echo "test-project" ;;
     eso_gcp_service_account_email) echo "public-eso@test-project.iam.gserviceaccount.com" ;;

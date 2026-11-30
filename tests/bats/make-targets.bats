@@ -60,7 +60,9 @@ SH
 }
 
 @test "preflight allows TF_VAR conflict when tfvars wins on apply" {
-  run bash -c 'export OSDGOOGLE_TOKEN=fake; export TFVARS="'"${REPO_ROOT}/clusters/virt/terraform.tfvars"'"; export TF_VAR_cluster_name=cz-demo; source "'"${REPO_ROOT}"'/scripts/lib.sh"; warn_stray_tf_vars; assert_gcp_project_configured'
+  local tmp_tfvars="${BATS_TEST_TMPDIR}/terraform.tfvars"
+  printf 'cluster_name = "virt"\ngcp_project_id = "test-project"\ngcp_region = "us-central1"\n' >"${tmp_tfvars}"
+  run bash -c 'export OSDGOOGLE_TOKEN=fake-token-for-test; export TFVARS="'"${tmp_tfvars}"'"; export TF_VAR_cluster_name=cz-demo; source "'"${REPO_ROOT}"'/scripts/lib.sh"; warn_stray_tf_vars; assert_gcp_project_configured'
   [ "$status" -eq 0 ]
   [[ "$output" == *"ignored on apply"* ]]
 }
